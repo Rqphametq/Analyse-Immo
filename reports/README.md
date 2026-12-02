@@ -5,8 +5,9 @@ Couche de restitution du projet : voir le [README principal](../README.md).
 ```bash
 npm install
 npm run sources   # copie les tables Gold de ../data/dvf.duckdb
-npm run dev       # http://localhost:3000
+npm run dev       # http://localhost:3000/Analyse-Immo/
 npm run build     # site statique -> build/
+npm run deploy:gh # publie build/ sur GitHub Pages (voir README principal)
 ```
 
 - `sources/dvf/` : connexion DuckDB + une requête par table Gold.

@@ -60,7 +60,7 @@ dont 2 pour la compilation du site.
 
 ```bash
 cd reports
-npm run dev        # mode développement, rechargement à chaud : http://localhost:3000
+npm run dev        # mode développement, rechargement à chaud : http://localhost:3000/Analyse-Immo/
 npm run preview    # aperçu du build statique
 ```
 
@@ -151,7 +151,32 @@ Les données (`data/`, `*.parquet`, `*.duckdb`) ne sont **jamais versionnées**.
 **en local**, puis on publie le dossier statique `reports/build/`. Il ne contient que les tables Gold agrégées
 (extraites en Parquet), aucune donnée brute.
 
-### Option A — Vercel (le plus simple)
+### GitHub Pages (déploiement en place)
+
+Site publié : **<https://rqphametq.github.io/Analyse-Immo/>**
+
+`reports/evidence.config.yaml` contient déjà `deployment.basePath: /Analyse-Immo` (GitHub Pages sert le site
+sous `/<nom-du-repo>/`). Pour republier après une mise à jour des données :
+
+```bash
+python scripts/pipeline.py --skip-ingest   # ou le pipeline complet
+cd reports && npm run deploy:gh            # publie build/ sur la branche gh-pages
+```
+
+GitHub met environ une minute à servir la nouvelle version. Lors d'un tout premier déploiement sur un autre dépôt,
+vérifier dans *Settings → Pages* : source **Deploy from a branch**, branche `gh-pages`, dossier `/ (root)`.
+
+`deploy:gh` appelle `gh-pages` avec deux protections indispensables :
+- `--nojekyll` : sans lui, GitHub ignore le dossier `_app/` qui contient le JavaScript du site ;
+- `--dotfiles` + un `.gitignore` vide dans `build/` : sinon la branche `gh-pages` garde le `.gitignore` hérité de
+  `main` (`data/`, `*.parquet`) et le site est publié **sans ses données**.
+
+Dans un fork, remplacer `/Analyse-Immo` par `/<nom-du-fork>`.
+
+### Alternative — Vercel
+
+Vercel sert le site à la racine du domaine : **retirer d'abord le bloc `deployment` / `basePath`** de
+`reports/evidence.config.yaml`, puis :
 
 ```bash
 cd reports
@@ -160,32 +185,6 @@ npx vercel deploy build --prod
 ```
 
 À la première exécution, la CLI demande de se connecter (compte Vercel gratuit) et de nommer le projet.
-Le site est servi à la racine du domaine `*.vercel.app` : aucune configuration supplémentaire.
-
-### Option B — GitHub Pages
-
-GitHub Pages sert le site sous `https://<utilisateur>.github.io/<nom-du-repo>/` : il faut l'indiquer à Evidence.
-
-1. Ajouter à la fin de `reports/evidence.config.yaml` :
-
-   ```yaml
-   deployment:
-     basePath: /<nom-du-repo>
-   ```
-
-2. Construire puis publier le build sur la branche `gh-pages` (le dépôt doit avoir un remote GitHub) :
-
-   ```bash
-   cd reports
-   npm run build
-   npx gh-pages -d build --nojekyll
-   ```
-
-   `--nojekyll` est indispensable : sans lui, GitHub ignore le dossier `_app/` qui contient le JavaScript du site.
-
-3. Dans *Settings → Pages* du dépôt : source **Deploy from a branch**, branche `gh-pages`, dossier `/ (root)`.
-
-Retirer le `basePath` pour revenir à un déploiement à la racine (Vercel, `npm run dev`).
 
 ---
 

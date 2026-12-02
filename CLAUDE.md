@@ -15,8 +15,10 @@ Pipeline Data Engineering local et gratuit : DVF (data.gouv.fr) → Bronze (Parq
 scripts/ingest_dvf.py   ingestion DVF -> data/bronze/annee=YYYY/departement=XX/*.parquet
 scripts/benchmark.py    Pandas/CSV vs DuckDB/Parquet (sous-process isolés, RAM de pointe)
 scripts/pipeline.py     orchestration : ingest -> pytest -> dbt build -> benchmark -> npm sources -> npm build
-README.md               doc utilisateur + déploiement (Vercel : `npx vercel deploy build --prod` ;
-                        GitHub Pages : deployment.basePath + `npx gh-pages -d build --nojekyll`)
+README.md               doc utilisateur + déploiement. Site en ligne : https://rqphametq.github.io/Analyse-Immo/
+                        republier : `cd reports && npm run build && npm run deploy:gh` (basePath /Analyse-Immo déjà configuré ;
+                        le retirer pour Vercel). Ne JAMAIS publier avec un simple `gh-pages -d build` : le .gitignore
+                        hérité de main exclut data/ et le site part sans données.
 tests/                  pytest ; fixtures/dvf_fixture.csv = 481 lignes réelles + cas TEST-* (multi-lots, aberrants)
 data/raw/               cache des .csv.gz téléchargés (gitignored)
 data/bronze/            Parquet Bronze (gitignored)
@@ -41,7 +43,7 @@ pytest -q                                                        # < 2 s, teste 
 cd transform && dbt build --profiles-dir . && cd ..              # Silver + Gold + tests -> data/dvf.duckdb
 python scripts/benchmark.py                                      # Pandas/CSV vs DuckDB/Parquet -> table benchmark
 cd reports && npm install                                        # 1re fois
-cd reports && npm run sources && npm run dev                     # site local (http://localhost:3000)
+cd reports && npm run sources && npm run dev                     # site local (http://localhost:3000/Analyse-Immo/)
 cd reports && npm run sources && npm run build                   # site statique -> reports/build/
 ```
 
