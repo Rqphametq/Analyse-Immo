@@ -1,0 +1,1 @@
+{"queries":[{"id":"bench","compiledQueryString":"select moteur || ' · ' || format as moteur, secondes, ram_pic_mo, taille_mo, groupes, mesure_le\nfrom dvf.benchmark\norder by moteur desc","inputQueryString":"select moteur || ' · ' || format as moteur, secondes, ram_pic_mo, taille_mo, groupes, mesure_le\nfrom dvf.benchmark\norder by moteur desc","compiled":false,"inline":true}]}
