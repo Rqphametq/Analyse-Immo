@@ -1,0 +1,7 @@
+duckdb>=1.4,<1.5  # même format de fichier que le DuckDB 1.4 embarqué par Evidence
+polars
+dbt-core>=1.10,<1.12  # 1.12 dépend d un parser sans wheel Windows
+dbt-duckdb
+pytest
+httpx
+pandas

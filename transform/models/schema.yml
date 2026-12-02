@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_dvf_mutations
+    description: "Silver — 1 ligne par vente résidentielle (id_mutation), multi-lots regroupés, prix/m² borné."
+    columns:
+      - name: id_mutation
+        tests: [unique, not_null]
+      - name: date_mutation
+        tests: [not_null]
+      - name: code_commune
+        tests: [not_null]
+      - name: type_bien
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["Maison", "Appartement"]
+      - name: surface_bati
+        tests: [not_null]
+      - name: prix_m2
+        tests: [not_null]
+
+  - name: mart_communes_stats
+    description: "Gold — prix/m² médian, volume et évolution annuelle par commune × type de bien × année."
+    columns:
+      - name: id_stat
+        tests: [unique, not_null]
+      - name: prix_m2_median
+        tests: [not_null]
+      - name: nb_ventes
+        tests: [not_null]
+
+  - name: mart_departements_trends
+    description: "Gold — tendances par département × type de bien × année (médiane, quartiles, évolutions)."
+    columns:
+      - name: id_stat
+        tests: [unique, not_null]
+      - name: prix_m2_median
+        tests: [not_null]
+
+  - name: mart_national_trends
+    description: "Gold — tendances nationales par type de bien × année (médiane calculée sur toutes les ventes)."
+    columns:
+      - name: id_stat
+        tests: [unique, not_null]
+
+  - name: mart_anomalies
+    description: "Gold — ventes à < 0,5× ou > 2× la médiane communale (groupes ≥ 5 ventes)."
+    columns:
+      - name: id_mutation
+        tests:
+          - unique
+          - relationships:
+              arguments:
+                to: ref('stg_dvf_mutations')
+                field: id_mutation
+      - name: type_anomalie
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["sous-évaluée", "sur-évaluée"]

@@ -1,0 +1,27 @@
+# Données (jamais sur Git)
+data/
+*.parquet
+*.csv
+!tests/fixtures/*.csv
+*.csv.gz
+*.duckdb
+*.duckdb.wal
+
+# Environnements
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+
+# Artefacts de build
+transform/target/
+transform/dbt_packages/
+transform/logs/
+transform/.user.yml
+reports/build/
+reports/.evidence/
+
+# Graphify : chemins locaux et cache régénérable (le graphe lui-même est versionné)
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+graphify-out/cache/

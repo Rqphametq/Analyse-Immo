@@ -1,0 +1,5 @@
+# Base Gold produite par dbt (transform/). Chemin relatif à ce dossier.
+name: dvf
+type: duckdb
+options:
+  filename: ../../../data/dvf.duckdb

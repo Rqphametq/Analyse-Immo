@@ -1,0 +1,15 @@
+name: dvf
+version: "1.0.0"
+profile: dvf
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+vars:
+  bronze_glob: "../data/bronze/**/*.parquet"   # relatif à transform/ (dbt se lance depuis ce dossier)
+  prix_m2_min: 500
+  prix_m2_max: 30000
+
+models:
+  dvf:
+    +materialized: table
