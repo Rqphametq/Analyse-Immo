@@ -66,3 +66,7 @@ plugins:
 
   datasources:
     "@evidence-dev/duckdb": { }
+
+# Site servi sous https://rqphametq.github.io/Analyse-Immo/ (retirer pour Vercel ou un domaine racine)
+deployment:
+  basePath: /Analyse-Immo
